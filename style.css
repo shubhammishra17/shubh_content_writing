@@ -1,0 +1,284 @@
+/* styles.css - Poetic Aesthetics for Poetry Portfolio */
+/* Hybrid approach inspired by:
+   - Poetry Foundation: Clean, generous whitespace, serif typography, subtle grays.
+   - Rupi Kaur's site: Minimalist black/white with handwritten feel, full-bleed imagery.
+   - Button Poetry: Modern animations, gradient overlays, smooth parallax.
+   - Academy of American Poets: Elegant line heights, centered layouts.
+   
+   Enhancements: Parchment-like background, ink-blot shadows, fade-in animations on scroll,
+   smooth transitions, responsive design, subtle parallax on hero, typewriter effect hook via JS.
+   Colors: Muted earth tones (sepia, sage, ivory) for poetic warmth. Responsive with fluid typography.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --poem-bg: linear-gradient(135deg, #f5f5dc 0%, #fdf6e3 50%, #e8e1cb 100%); /* Parchment gradient */
+  --text-primary: #2c1810; /* Deep ink */
+  --text-secondary: #5d4037; /* Muted sepia */
+  --accent: #8b4513; /* Saddle brown for links/hovers */
+  --shadow-light: 0 4px 20px rgba(0,0,0,0.1);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.2);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Crimson Text', serif;
+  --font-mono: 'Space Mono', monospace;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth easing */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.8;
+  color: var(--text-primary);
+  background: var(--poem-bg);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(245, 245, 220, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: var(--transition);
+  box-shadow: var(--shadow-light);
+}
+
+header.scrolled {
+  background: rgba(245, 245, 220, 0.98);
+  padding: 0.5rem 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  transition: var(--transition);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 2px 4px rgba(139, 69, 19, 0.3);
+}
+
+/* Hero Section - Parallax Background */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(139,69,19,0.1) 0%, transparent 50%),
+    var(--poem-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ddd" opacity="0.1"/><circle cx="75" cy="75" r="0.5" fill="%23bbb" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+  animation: subtleFloat 20s ease-in-out infinite;
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s ease-out forwards;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero p {
+  font-size: 1.5rem;
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s ease-out 0.3s forwards;
+  font-style: italic;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Poem Sections - Sequential Full-Height */
+.poem-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  scroll-snap-align: start;
+  position: relative;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: var(--transition);
+}
+
+.poem-section.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poem-section:nth-child(odd) {
+  background: rgba(232, 225, 203, 0.3);
+}
+
+.poem-section:nth-child(even) {
+  background: rgba(245, 245, 220, 0.5);
+}
+
+.poem-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--accent);
+  position: relative;
+}
+
+.poem-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 1rem auto;
+  opacity: 0.7;
+}
+
+.poem-text {
+  max-width: 800px;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 1.9;
+  text-align: center;
+  padding: 0 1rem;
+  font-style: italic;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.poem-text p {
+  margin-bottom: 1.5rem;
+}
+
+/* About & Footer */
+.about {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--poem-bg);
+}
+
+.about h2 {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  font-size: 1.2rem;
+}
+
+footer {
+  padding: 2rem;
+  text-align: center;
+  background: rgba(44, 24, 16, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    gap: 1rem;
+  }
+  
+  .poem-section,
+  .hero {
+    padding: 2rem 1rem;
+  }
+  
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Hover Effects */
+.poem-section:hover .poem-title {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+a:hover {
+  text-shadow: 0 2px 4px rgba(139, 69, 19, 0.3);
+}
